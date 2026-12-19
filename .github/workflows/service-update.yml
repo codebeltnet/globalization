@@ -164,8 +164,12 @@ jobs:
                   next_block = content.find("\nVersion:", 1)
                   end = next_block if next_block != -1 else len(content)
                   if note not in content[:end]:
-                      alm = content.index("# ALM\n", 0, end) + len("# ALM\n")
-                      content = content[:alm] + note + "\n" + content[alm:]
+                      alm = re.search(r"(?m)^# ALM[ \t]*$", content[:end])
+                      if alm:
+                          content = content[:alm.end()] + "\n" + note + content[alm.end():]
+                      else:
+                          pending = content[:end].rstrip("\n")
+                          content = f"{pending}\n\n# ALM\n{note}\n" + content[end:]
               else:
                   entry = f"Version: {version}\nAvailability: {availability.group(1)}\n\n# ALM\n{note}\n\n"
                   content = entry + content
