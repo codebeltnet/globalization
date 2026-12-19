@@ -74,7 +74,7 @@ public static class CultureInfoExtensions
                 {
                     var cultureClone = culture.Clone() as CultureInfo;
                     Enrich(cultureClone, surrogateCulture);
-                    EnrichedCultureInfos.TryAdd(cultureClone!.Name, cultureClone);
+                    EnrichedCultureInfos.TryAdd(cultureClone.Name, cultureClone);
                     yield return cultureClone;
                 }
                 else

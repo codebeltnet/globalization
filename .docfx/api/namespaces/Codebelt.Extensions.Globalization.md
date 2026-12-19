@@ -32,7 +32,7 @@ namespace Demo;
 
 public static class Sample
 {
-    public static void Run()
+    public static void Main()
     {
         var danishCultureIcu = new CultureInfo("da-dk", false);
         var danishCultureNls = new CultureInfo("da-dk", false).UseNationalLanguageSupport();
@@ -43,3 +43,7 @@ public static class Sample
     }
 }
 ```
+
+<!-- docfx-run-actions:start -->
+<div class="docfx-run-actions" data-example-id="01bf0e7901a33656239bc553"><a href="~/run-actions/01bf0e7901a33656239bc553/native.ps1" data-transport="native">View Native Script</a> · <a href="~/run-actions/01bf0e7901a33656239bc553/docker.ps1" data-transport="docker">View Docker Script</a></div>
+<!-- docfx-run-actions:end -->
