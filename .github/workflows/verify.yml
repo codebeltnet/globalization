@@ -163,6 +163,7 @@ jobs:
         configuration: [Debug, Release]
     uses: codebeltnet/jobs-dotnet-build/.github/workflows/default.yml@v3
     with:
+      projects: src/**/*.csproj
       ref: ${{ inputs.ref }}
       configuration: ${{ matrix.configuration }}
       strong-name-key-filename: ${{ needs.init.outputs.strong-name-key-filename }}
@@ -305,6 +306,7 @@ jobs:
     needs: [init, build, test_qualitygate]
     uses: codebeltnet/jobs-sonarcloud/.github/workflows/default.yml@v3
     with:
+      projects: src/**/*.csproj
       organization: geekle
       projectKey: globalization
       version: ${{ inputs.version || needs.build.outputs.version }}
@@ -339,6 +341,7 @@ jobs:
     needs: [init, build, test_qualitygate]
     uses: codebeltnet/jobs-codeql/.github/workflows/default.yml@v3
     with:
+      projects: src/**/*.csproj
       ref: ${{ inputs.ref }}
       analysis-ref: ${{ inputs.canonical-main && 'refs/heads/main' || inputs.prerelease && format('refs/heads/{0}', inputs.analysis-branch) || '' }}
       analysis-sha: ${{ (inputs.canonical-main || inputs.prerelease) && inputs.ref || '' }}
