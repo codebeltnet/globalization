@@ -7,9 +7,35 @@ For more details, please refer to `PackageReleaseNotes.txt` on a per assembly ba
 > [!NOTE]
 > Changelog entries prior to version 9.0.1 was migrated from previous versions of Cuemon.Extensions.Globalization.
 
-## [11.0.1] - 2026-12-16
+## [11.0.1] - 2026-12-19
 
-This is a service update that focuses on package dependencies.
+This is a service update that upgrades package dependencies, builds the documentation with the shared framework-view builder, and splits CI into verification, release and deployment workflows. The public API is unchanged.
+
+### Added
+
+- Runnable `csrun` run actions for both DocFX examples through `.docfx/BuildRunActions.ps1`, `.docfx/run-actions.manifest.json`, `.docfx/run-actions.settings.json` and the `.docfx/templates/modern/public` template layer, with tests in `.docfx/TestRunActions.ps1`,
+- DocFX framework-view image checks in `.docfx/TestDocfxImage.ps1` and `.docfx/TestFrameworkSearch.ps1`,
+- GitHub Actions workflows for shared verification (`verify.yml`), pull requests (`pr.yml`), prereleases (`prerelease.yml`), releases (`release.yml`), deployment (`deploy.yml`) and release assurance (`assurance.yml`), with NuGet publication through Trusted Publishing, plus DocFX completion scripts in `.github/scripts`.
+
+### Changed
+
+- Updated `Codebelt.Extensions.YamlDotNet` from 11.0.0 to 11.0.1,
+- Updated test and analyzer dependencies: `Codebelt.Extensions.Xunit` from 13.0.0 to 13.0.1, `Codebelt.Coverlet.MTP` from 11.0.0 to 11.1.0, `Microsoft.NET.Test.Sdk` from 18.12.0 to 18.13.0, `xunit.v3` and `xunit.v3.runner.console` from 4.0.3 to 4.0.4, `xunit.runner.visualstudio` from 4.0.1 to 4.0.2, and `SonarAnalyzer.CSharp` from 10.36.0.15337 to 10.38.0.16364,
+- Migrated `.docfx/BuildDocfxImage.ps1` and `.docfx/docfx.json` to the shared `codebeltnet/docfx:2` builder, which renders net11.0, net10.0 and netstandard2.0 views,
+- Gave both DocFX examples an entry point so they run as shown,
+- Updated `service-update.yml` and `trigger-downstream.yml` to `kebab-case` inputs with legacy payload fallback, and downstream dispatch now requires release assurance,
+- Service updates must name a stable MAJOR.MINOR.PATCH version,
+- Updated `scorecard.yml` to least-privilege permissions and scorecard action v2.6.0,
+- Updated `.github/CONTRIBUTING.md`, `AGENTS.md` and `README.md` for the new workflows and DocFX build.
+
+### Removed
+
+- `.github/workflows/ci-pipeline.yml`, replaced by the split verification and release workflows,
+- `.docfx/Dockerfile.docfx` and `.docfx/nginx.conf`, replaced by the shared builder.
+
+### Fixed
+
+- The OpenSSF Scorecard badge in `README.md` showed the score of another repository.
 
 ## [11.0.0] - 2026-11-12
 
@@ -246,6 +272,7 @@ This is a service update that primarily focuses on package dependencies and mino
 
 - CultureInfoExtensions class in the Codebelt.Extensions.Globalization namespace that consist of extension methods for the CultureInfo class: UseNationalLanguageSupport
 
+[11.0.1]: https://github.com/codebeltnet/globalization/compare/v11.0.0...v11.0.1
 [11.0.0]: https://github.com/codebeltnet/globalization/compare/v10.0.13...v11.0.0
 [10.0.13]: https://github.com/codebeltnet/globalization/compare/v10.0.12...v10.0.13
 [10.0.12]: https://github.com/codebeltnet/globalization/compare/v10.0.11...v10.0.12
