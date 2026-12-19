@@ -9,7 +9,7 @@ For more details, please refer to `PackageReleaseNotes.txt` on a per assembly ba
 
 ## [11.0.1] - 2026-12-19
 
-This is a service update that upgrades package dependencies, builds the documentation with the shared framework-view builder, and splits CI into verification, release and deployment workflows. The public API is unchanged.
+This is a patch release that upgrades package dependencies, builds the documentation with the shared framework-view builder, and splits CI into verification, release and deployment workflows. The public API is unchanged.
 
 ### Added
 
@@ -35,7 +35,8 @@ This is a service update that upgrades package dependencies, builds the document
 
 ### Fixed
 
-- The OpenSSF Scorecard badge in `README.md` showed the score of another repository.
+- The OpenSSF Scorecard badge in `README.md` showed the score of another repository,
+- Service updates no longer fail when a package's pending release notes block lacks an `# ALM` heading; the note is added under a new `# ALM` heading instead.
 
 ## [11.0.0] - 2026-11-12
 
