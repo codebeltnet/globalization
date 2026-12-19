@@ -1,0 +1,34 @@
+{
+  "examples": [
+    {
+      "uid": "Codebelt.Extensions.Globalization",
+      "exampleId": "Codebelt.Extensions.Globalization#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "990B856F688C750B6BF90ACE465826EB2B3DEBDEA2F5D8426A18D9AB3A0F38BC",
+      "whitespaceSha256": "990B856F688C750B6BF90ACE465826EB2B3DEBDEA2F5D8426A18D9AB3A0F38BC",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Globalization@11.0.0"
+        ]
+      }
+    },
+    {
+      "uid": "Codebelt.Extensions.Globalization.CultureInfoExtensions",
+      "exampleId": "Codebelt.Extensions.Globalization.CultureInfoExtensions#1",
+      "fenceOrdinal": 1,
+      "sourceSha256": "FCE49360281F812E93A395E82D081150D5D9706A8A49B50D9AD9742716EE821A",
+      "whitespaceSha256": "FCE49360281F812E93A395E82D081150D5D9706A8A49B50D9AD9742716EE821A",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Globalization@11.0.0"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    {
+      "id": "01bf0e7901a33656239bc553",
+      "exampleId": "Codebelt.Extensions.Globalization#1",
+      "uid": "Codebelt.Extensions.Globalization",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Globalization@11.0.0"
+        ],
+        "source": "using System;\nusing System.Globalization;\nusing Codebelt.Extensions.Globalization;\n\nnamespace Demo;\n\npublic static class Sample\n{\n    public static void Main()\n    {\n        var danishCultureIcu = new CultureInfo(\"da-dk\", false);\n        var danishCultureNls = new CultureInfo(\"da-dk\", false).UseNationalLanguageSupport();\n\n\n        Console.WriteLine(danishCultureIcu.DateTimeFormat.ShortDatePattern); // danishCultureIcu outputs dd.MM.yyyy from danishCultureIcu.DateTimeFormat.ShortDatePattern\n        Console.WriteLine(danishCultureNls.DateTimeFormat.ShortDatePattern); // danishCultureNls outputs dd-MM-yyyy from danishCultureNls.DateTimeFormat.ShortDatePattern\n    }\n}"
+      }
+    },
+    {
+      "id": "a36797f580fe14f706eddc90",
+      "exampleId": "Codebelt.Extensions.Globalization.CultureInfoExtensions#1",
+      "uid": "Codebelt.Extensions.Globalization.CultureInfoExtensions",
+      "fenceOrdinal": 1,
+      "strategy": "standalone",
+      "transports": [
+        "native",
+        "docker"
+      ],
+      "image": "codebeltnet/csrun:10",
+      "manifest": {
+        "schemaVersion": 1,
+        "mode": "console",
+        "framework": "net10.0",
+        "dependsOn": [
+          "Codebelt.Extensions.Globalization@11.0.0"
+        ],
+        "source": "using System;\nusing System.Globalization;\nusing Codebelt.Extensions.Globalization;\n\nnamespace Demo;\n\npublic static class Sample\n{\n    public static void Main()\n    {\n        CultureInfo culture = CultureInfo.GetCultureInfo(\"da-DK\");\n        CultureInfo enriched = culture.UseNationalLanguageSupport();\n\n        Console.WriteLine(enriched.DateTimeFormat.ShortDatePattern);\n    }\n}"
+      }
+    }
+  ]
+}
