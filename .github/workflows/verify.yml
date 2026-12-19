@@ -207,6 +207,7 @@ jobs:
         arch: [X64, ARM64]
     uses: codebeltnet/jobs-dotnet-test/.github/workflows/default.yml@v3
     with:
+      projects: test/**/*.csproj
       ref: ${{ inputs.ref }}
       runs-on: ${{ matrix.arch == 'ARM64' && 'ubuntu-26.04-arm' || 'ubuntu-26.04' }}
       configuration: ${{ matrix.configuration }}
@@ -225,6 +226,7 @@ jobs:
         configuration: [Debug, Release]
     uses: codebeltnet/jobs-dotnet-test/.github/workflows/default.yml@v3
     with:
+      projects: test/**/*.csproj
       ref: ${{ inputs.ref }}
       runs-on: ${{ matrix.arch == 'ARM64' && 'windows-11-arm' || 'windows-2025' }}
       configuration: ${{ matrix.configuration }}
@@ -244,6 +246,7 @@ jobs:
         configuration: [Debug, Release]
     uses: codebeltnet/jobs-dotnet-test/.github/workflows/default.yml@v3
     with:
+      projects: test/**/*.csproj
       ref: ${{ inputs.ref }}
       runs-on: ${{ matrix.arch == 'ARM64' && 'macos-26' || 'macos-26-intel' }}
       configuration: ${{ matrix.configuration }}
